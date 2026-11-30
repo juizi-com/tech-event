@@ -7,6 +7,189 @@
 -->
 
 <!-- towncrier release notes start -->
+## 1.0.0b5 (2026-10-28)
+
+### Backend
+
+
+#### Bug fixes:
+
+- Split whole day trainings around the breaks inside them in `@schedule`, so a training with lunch in the middle shows a morning and an afternoon block that do not overlap the lunch. @ericof [#31](https://github.com/collective/tech-event/issues/31)
+
+
+
+### Frontend
+
+
+#### Feature
+
+- Add icons for all content types of the add-on, shown in the toolbar, folder contents and object browser. @ericof [#41](https://github.com/collective/tech-event/issues/41)
+
+
+#### Bugfix
+
+- Extend the schedule grid to the latest end time of the day, so a long session that ends after the last slot keeps all its rows. @ericof [#31](https://github.com/collective/tech-event/issues/31)
+- Link the presenter picture to the presenter page, like the presenter name. @ericof [#42](https://github.com/collective/tech-event/issues/42)
+- Show the right icon in the schedule block for slots in the Slot and Meeting categories, and for Meetings, instead of the coffee-break icon. @ericof [#43](https://github.com/collective/tech-event/issues/43)
+- Show Breaks and Meetings in the schedule block with the slot tile, like other slots, instead of the session tile. @ericof 
+
+
+#### Internal
+
+- Split the day schedule into smaller components, move its grid logic to a tested helper, and type the days of the `@schedule` service as the backend returns them. @ericof 
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
+## 1.0.0b4 (2026-10-20)
+
+### Backend
+
+
+#### Bug fixes:
+
+- Fix the `@schedule` endpoint on sites with multiple tech events. It now lists only the slots inside the event it is called on, instead of every slot in the site, and no longer fails when slots exist outside any event. @ericof [#36](https://github.com/collective/tech-event/issues/36)
+
+
+
+### Frontend
+
+No significant changes.
+
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
+## 1.0.0b3 (2026-10-14)
+
+### Backend
+
+
+#### Bug fixes:
+
+- Fix the Keynote duration field, which was declared on the class instead of the IKeynote schema. A Keynote without a duration no longer breaks catalog indexing on sites with a duration index, and its duration now shows in forms and the REST API. @ericof [#34](https://github.com/collective/tech-event/issues/34)
+
+
+
+### Frontend
+
+No significant changes.
+
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
+## 1.0.0b2 (2026-10-13)
+
+### Backend
+
+
+#### Breaking changes:
+
+- Drop support for Plone 6.0 and Python 3.10, and add support for Plone 6.2 and Python 3.14. Require plonegovbr.socialmedia 3.0 or later and pytest-plone 1.1 or later. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### New features:
+
+- Add an upgrade step that creates the social_links catalog column of plonegovbr.socialmedia 3.0, and drop the indexer it now provides. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Bug fixes:
+
+- Apply the Tech Event setting as soon as it is saved in the control panel, so the Tech Event content type becomes addable, or stops being addable, without reinstalling the add-on. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Internal:
+
+- Add type hints and reStructuredText docstrings across the backend code. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Update the translation catalogs, and complete the Brazilian Portuguese translation. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Use a native namespace package for collective.techevent. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Align the backend tooling with the cookieplone monorepo add-on template, and check types with mypy and plone-stubs. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Documentation:
+
+- Rewrite the README as a self-contained package description, with installation steps, features and a link to the documentation. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Tests
+
+- Test every content type, the services, serializers, vocabularies, upgrade steps and attendee support, raising the coverage to 95%. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+
+### Frontend
+
+
+#### Breaking
+
+- Require Volto 19.5 or later, and stop depending on @kitconcept/volto-light-theme: projects that use it register the theme in their own volto.config.js. Use @plonegovbr/volto-social-media 3.0.0. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Feature
+
+- Add Storybook stories for every component, published with the documentation. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Bugfix
+
+- Fix crashes in the sponsor level comparison and the presenter category, show edit mode in the schedule block, show the configured label on the attendee login button, and return an empty map for an unknown vocabulary in useVocabularyColors. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Internal
+
+- Update the translation catalogs. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Align the frontend with the cookieplone monorepo add-on template: pnpm 10, Vitest, the typecheck, i18n and storybook-build targets, and a shipped tsconfig.json that maps only the add-on itself. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Add TypeScript types to the components, hooks and configuration, so the add-on passes make typecheck. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Documentation
+
+- Rewrite the README published on npm, with installation, the theme note, the blocks and views, and the development commands. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Tests
+
+- Test every component, hook, helper, reducer, action and configuration step with Vitest, and fail the suite when a component lacks a test or a story. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+
+### Project
+
+
+#### Internal
+
+- Build the documentation with the same toolchain as the other collective monorepo add-ons, installing collective.techevent from the local backend. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Update the GitHub Actions workflows to the latest cookieplone-templates: test the backend on Plone 6.1 and 6.2, check backend types, publish the documentation and Storybook on GitHub Pages, and configure Dependabot. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Align the repository configuration with the cookieplone monorepo add-on template. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+
+
+#### Documentation
+
+- Document the concepts, a first-event tutorial, how-to guides and the reference of Tech Event Support for Plone. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Update the README with the supported versions, the badges and the development commands. @ericof [#32](https://github.com/collective/tech-event/issues/32)
+- Document an example content structure.  @mauritsvanrees 
+
+
+
 ## 1.0.0b1 (2025-10-16)
 
 ### Backend

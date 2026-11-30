@@ -8,7 +8,6 @@ from z3c.relationfield.schema import RelationChoice
 from z3c.relationfield.schema import RelationList
 from zope import schema
 from zope.interface import provider
-from plone.namedfile.field import NamedBlobFile
 from plone.namedfile.field import NamedBlobImage
 
 
@@ -79,30 +78,30 @@ class IEventSession(model.Schema):
         missing_value=[],
     )
 
-    #Poster
+    # Poster
     session_poster = NamedBlobImage(
         title=_("Poster"),
         description=_("Upload a poster image for this session"),
         required=False,
     )
 
-    #Register
+    # Register
     session_registration_url = schema.URI(
         title=_("Registration URL"),
         description=_("URL for session registration"),
         required=False,
     )
 
-    #Downloadable content
-   # session_materials = NamedBlobFile(
-   #     title=_("Downloadable Content"),
-   #     description=_("Upload materials related to this session"),
-   #     required=False,
+    # Downloadable content
+    # session_materials = NamedBlobFile(
+    #     title=_("Downloadable Content"),
+    #     description=_("Upload materials related to this session"),
+    #     required=False,
 
-    #)
+    # )
 
     directives.order_before(
-       # session_materials="*",
+        # session_materials="*",
         session_video="*",
         session_poster="*",
         session_registration_url="*",

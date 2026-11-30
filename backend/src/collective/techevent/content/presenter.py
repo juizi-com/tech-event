@@ -1,8 +1,10 @@
 from collective.techevent import _
+from datetime import datetime
 from plone import api
 from plone.autoform import directives
 from plone.dexterity.content import Container
 from plone.schema.email import Email
+from typing import Any
 from zope import schema
 from zope.interface import implementer
 from zope.interface import Interface
@@ -56,7 +58,7 @@ class Presenter(Container):
     """Convenience subclass for ``Presenter`` portal type."""
 
     @property
-    def activities(self):
+    def activities(self) -> list[Any]:
         """Return a list of activities connected to this presenter.
 
         :returns: List of activities connected to this presenter, sorted by
@@ -78,7 +80,11 @@ class Presenter(Container):
         # start date fall to the end
         return sorted(
             approved,
-            key=lambda a: getattr(a, "start", None) or "",
+            # (has_start, start): never compares a datetime with None
+            key=lambda a: (
+                getattr(a, "start", None) is not None,
+                getattr(a, "start", None) or datetime.min,
+            ),
             reverse=True,
         )
 
